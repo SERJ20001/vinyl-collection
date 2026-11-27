@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <title>Моя коллекция винила</title>
+    <link rel="icon" href="assets/covers/crash.webp" type="image/webp">
+    <link rel="stylesheet" href="assets/avito-fonts.css">
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="collection-ui.css">
+    <link rel="stylesheet" href="listeners-motion.css">
+    <link rel="stylesheet" href="hero.css">
+    <link rel="stylesheet" href="auction.css">
+    <link rel="stylesheet" href="collection-glass.css">
+    <script defer src="albums.js"></script>
+    <script defer src="player.js"></script>
+    <script defer src="collection-ui.js"></script>
+    <script defer src="hero.js"></script>
+    <script defer src="auction.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="glass.js"></script>
+  </head>
+  <body>
+    <main class="phone-shell" aria-label="Моя коллекция винила">
+      <div class="phone">
+        <section class="screen" id="collection" aria-label="Коллекция" inert></section>
+        <section class="screen" id="auction" aria-label="Аукцион" hidden></section>
+        <dialog id="listeners" aria-label="Слушатели этой пластинки"></dialog>
+        <dialog id="exchange" aria-labelledby="exchange-title">
+          <form method="dialog">
+            <h2 id="exchange-title">Предложить обмен</h2>
+            <textarea aria-label="Текст предложения" rows="3"></textarea>
+            <div class="exchange-actions">
+              <button type="submit">Закрыть</button>
+              <button class="copy-offer" type="button">Скопировать</button>
+            </div>
+          </form>
+        </dialog>
+        <div class="notice" role="status"></div>
+        <div class="load-status" role="status" hidden>
+          <span>Не удалось загрузить коллекцию</span>
+          <button type="button">Повторить</button>
+        </div>
+      </div>
+    </main>
+    <template id="album">
+      <article class="album">
+        <div class="record" aria-hidden="true">
+          <div class="grooves"><div class="label"></div><div class="spindle"></div></div>
+        </div>
+        <button class="sleeve" type="button" aria-expanded="false">
+          <span class="cover-frame"><img class="cover" alt="" draggable="false"></span>
+          <span class="caption">
+            <span class="details"><span class="artist"></span><span class="title"></span></span>
+          </span>
+        </button>
+        <button class="play-icon" type="button" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 12 12"><path class="play-shape" d="M3.5 2.2v7.6a.6.6 0 0 0 .9.5l6-3.8a.6.6 0 0 0 0-1L4.4 1.7a.6.6 0 0 0-.9.5z"/><path class="pause-shape" d="M2.4 2h2.8v8H2.4zm4.4 0h2.8v8H6.8z"/></svg>
+          <span class="service-pill" aria-hidden="true">
+            <img alt="" src="assets/music-service-mini.png" draggable="false">
+            <img class="play-shape" alt="" src="assets/play.svg" draggable="false">
+            <svg class="pause-shape" viewBox="0 0 12 12"><path d="M2.4 2h2.8v8H2.4zm4.4 0h2.8v8H6.8z"/></svg>
+          </span>
+        </button>
+      </article>
+    </template>
+  </body>
+</html>

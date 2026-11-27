@@ -1,0 +1,51 @@
+.vc-sheet-faces {
+  clip-path: polygon(0 0, 74.4% 0, 74.4% 26.6%, 82.9% 26.6%, 82.9% 40.7%, 100% 40.7%, 100% 100%, 0 100%);
+}
+.vc-sheet-note-large { clip-path: inset(3.8% 6.8% 73.4% 74.4%); }
+.vc-sheet-note-small { clip-path: inset(28% 6.8% 59.3% 82.9%); }
+
+.vc-sheet-turntable {
+  position: absolute;
+  top: 25px;
+  left: 91px;
+  width: 124px;
+  height: 124px;
+  pointer-events: none;
+  mask-image:
+    radial-gradient(circle at 20px 127px, transparent 53px, black 60px),
+    radial-gradient(circle at 97px 150px, transparent 53px, black 60px),
+    radial-gradient(circle at 165px 135px, transparent 53px, black 60px);
+  mask-composite: intersect;
+}
+.vc-sheet-vinyl, .vc-sheet-vinyl > img {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.vc-sheet-vinyl > .vc-listener-disc-label {
+  left: 33%;
+  top: 33%;
+  width: 34%;
+  height: 34%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vc-listeners-mini { --note-start: 4px; --note-rise: -5px; }
+  .vc-mini-note-large, .vc-mini-note-small,
+  .vc-dialog[open] :is(.vc-sheet-note-large, .vc-sheet-note-small) {
+    animation: vc-note-drift 2.5s ease-in-out infinite;
+  }
+  .vc-mini-note-small, .vc-dialog[open] .vc-sheet-note-small { animation-delay: -.9s; }
+  .vc-dialog[open] .vc-sheet-vinyl { animation: vc-listener-spin 6s linear infinite; }
+  @keyframes vc-note-drift {
+    0%, 100% { opacity: 0; transform: translateY(var(--note-start, 6px)); }
+    25%, 55% { opacity: 1; }
+    88% { opacity: 0; transform: translateY(var(--note-rise, -10px)); }
+  }
+  @keyframes vc-listener-spin {
+    to { transform: rotate(1turn); }
+  }
+}

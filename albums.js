@@ -1,0 +1,35 @@
+window.vinylAlbums = [
+  {
+    title: 'Crash',
+    artist: 'Les Louanges',
+    art: 'assets/covers/crash.webp',
+    ink: '#ec3a2e',
+    price: 1900,
+    tracks: ['Prologue', 'Chaussée', 'Bolero', 'Encore'],
+  },
+  {
+    title: 'Como Yo',
+    artist: 'Lil Maru',
+    art: 'assets/covers/como-yo.webp',
+    ink: '#e99b39',
+    price: 2600,
+    tracks: ['Como Yo'],
+  },
+  {
+    title: '909 Of Paradise',
+    artist: '909 Of Paradise',
+    art: 'assets/covers/909-of-paradise.webp',
+    ink: '#f04b2d',
+    price: 3200,
+    tracks: ['909 Of Paradise', 'Restaurant For Dessert'],
+  },
+  {
+    title: 'OH YEAH',
+    artist: 'Концепт · Franck Jeannin',
+    art: 'assets/covers/oh-yeah.webp',
+    ink: '#dd70a8',
+    price: 2150,
+    tracks: [],
+    concept: true,
+  },
+];
